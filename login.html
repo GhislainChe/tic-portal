@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | University Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="login.css" />
+    <script
+      src="https://kit.fontawesome.com/95ebfc49eb.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Welcome Back</h1>
+          <p>Sign in to your account</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-group">
+              <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <input
+                type="password"
+                id="password"
+                placeholder="*******"
+                required
+              />
+              <i
+                class="fa-solid fa-eye-slash toggle-password"
+                onclick="togglePassword('password')"
+              ></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userType">Login as</label>
+            <div class="input-group">
+              <select id="userType" required>
+                <option value="" disabled selected>Select your role</option>
+                <option value="student">Student</option>
+                <option value="entrepreneur">Entrepreneur</option>
+                <option value="mentor">Mentor</option>
+                <option value="investor">Investor</option>
+                <option value="partner">Partner</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checkbox-container">
+            <input type="checkbox" id="remember" />
+            <label for="remember">Remember me</label>
+          </div>
+
+          <button type="submit" class="auth-button">Sign In</button>
+        </form>
+
+        <div class="auth-divider">
+          <span>or continue with</span>
+        </div>
+
+        <button class="social-button google" onclick="signInWithGoogle()">
+          <i class="fab fa-google"></i>
+          <span>Sign in with Google</span>
+        </button>
+
+        <div class="auth-footer">
+          Don't have an account? <a href="register.html">Sign up</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="messageContainer" class="message-container"></div>
+
+    <script>
+      function togglePassword(inputId) {
+        const passwordInput = document.getElementById(inputId);
+        const toggleIcon = passwordInput.nextElementSibling;
+
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          toggleIcon.classList.remove("fa-eye-slash");
+          toggleIcon.classList.add("fa-eye");
+        } else {
+          passwordInput.type = "password";
+          toggleIcon.classList.remove("fa-eye");
+          toggleIcon.classList.add("fa-eye-slash");
+        }
+      }
+
+      function signInWithGoogle() {
+        // Google sign-in implementation
+        alert("Google sign-in coming soon!");
+      }
+
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+          const userType = document.getElementById("userType").value;
+          const remember = document.getElementById("remember").checked;
+
+          // Basic validation
+          if (!email || !password || !userType) {
+            alert("Please fill in all required fields");
+            return;
+          }
+
+          // Get stored users
+          const users = JSON.parse(localStorage.getItem("users") || "[]");
+
+          // Find user
+          const user = users.find(
+            (u) =>
+              u.email === email &&
+              u.password === password &&
+              u.userType === userType
+          );
+
+          if (user) {
+            // Store current user session
+            sessionStorage.setItem("currentUser", JSON.stringify(user));
+
+            if (remember) {
+              localStorage.setItem(
+                "rememberedUser",
+                JSON.stringify({ email, userType })
+              );
+            }
+
+            // Redirect to dashboard
+            window.location.href = "dashboard.html";
+          } else {
+            alert("Invalid credentials or user type mismatch");
+          }
+        });
+
+      // Auto-fill remembered user
+      window.addEventListener("load", function () {
+        const remembered = localStorage.getItem("rememberedUser");
+        if (remembered) {
+          const { email, userType } = JSON.parse(remembered);
+          document.getElementById("email").value = email;
+          document.getElementById("userType").value = userType;
+          document.getElementById("remember").checked = true;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Profile</title>
+    <script
+      src="https://kit.fontawesome.com/95ebfc49eb.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-content">
+          <h1>Student Profile</h1>
+          <div class="user-info">
+            <button class="dashboard-btn" onclick="goToDashboard()">
+              <i class="fa-solid fa-home"></i> Dashboard
+            </button>
+            <span id="userName">Welcome, Student!</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="overlay"></div>
+      <div class="box">
+        <div class="image-name-about">
+          <div class="image-name">
+            <div class="profile-picture"></div>
+            <div class="name-student-drop">
+              <div class="name-student">
+                <h1 id="studentName">Loading...</h1>
+                <h3>Student</h3>
+              </div>
+              <i class="fa-solid fa-circle-chevron-down"></i>
+            </div>
+          </div>
+          <div class="about">
+            <p id="studentBio">Loading bio...</p>
+            <div class="buttons">
+              <button>
+                <i class="fa-solid fa-share-nodes"></i>Share Profile
+              </button>
+              <button><i class="fa-solid fa-pencil"></i>Edit Profile</button>
+            </div>
+          </div>
+        </div>
+        <div class="line1"></div>
+        <section class="profile-info">
+          <h1 class="h1">Profile Info</h1>
+          <div class="name">
+            <i class="fa-solid fa-user"></i>
+            <span>
+              <h2>Your Profile</h2>
+              <h1>https://ghislain-che/University.sap</h1>
+            </span>
+          </div>
+          <div class="name">
+            <i class="fa-solid fa-cake-candles"></i>
+            <span>
+              <h2>Birthday</h2>
+              <h1 id="studentBirthday">Not provided</h1>
+            </span>
+          </div>
+          <div class="name">
+            <i class="fa-solid fa-envelope"></i>
+            <span>
+              <h2>Email</h2>
+              <h1 id="studentEmail">Loading...</h1>
+            </span>
+          </div>
+          <div class="name">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>
+              <h2>Address</h2>
+              <h1 id="studentAddress">Not provided</h1>
+            </span>
+          </div>
+          <div class="name">
+            <i class="fa-solid fa-phone"></i>
+            <span>
+              <h2>Phone</h2>
+              <h1 id="studentPhone">Not provided</h1>
+            </span>
+          </div>
+          <div class="name">
+            <i class="fa-solid fa-globe"></i>
+            <span>
+              <h2>Website</h2>
+              <h1>https://ghislain-che.netlify.app</h1>
+            </span>
+          </div>
+        </section>
+        <div class="line"></div>
+        <div class="profile-info">
+          <div class="top">
+            <h1 class="h1">Education</h1>
+          </div>
+          <div class="educ">
+            <div class="diplomes">
+              <h1 id="currentProgram">Loading...</h1>
+              <h3 id="currentUniversity">Loading...</h3>
+              <h4 id="educationPeriod">Loading...</h4>
+              <p id="educationDetails">Loading education details...</p>
+            </div>
+          </div>
+        </div>
+        <div class="line"></div>
+        <div class="profile-info">
+          <div class="top">
+            <h1 class="h1">Projects</h1>
+            <div class="icons" id="addProject">
+              <i class="fa-solid fa-plus"></i>
+              <p>Add Project</p>
+            </div>
+          </div>
+          <div class="educ" id="userProjectsList">
+            <!-- Dynamic projects will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form">
+      <div class="form-header">
+        <h2 class="form-title">Add New Project</h2>
+        <button class="close-btn" onclick="closeForm()">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <form id="projectForm">
+        <div class="collapsible">
+          <button type="button" class="collapsible-header">
+            <span>1. Project Overview</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="collapsible-content">
+            <div class="form-group">
+              <label for="projectTitle">Project Title</label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="projectTitle"
+                  placeholder="Enter project title"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="projectCategory">Category</label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="projectCategory"
+                  placeholder="e.g. Education, Health, Tech"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="projectSummary">Short Summary</label>
+              <div class="input-group">
+                <textarea
+                  id="projectSummary"
+                  placeholder="Brief summary of your project"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <button type="button" class="collapsible-header">
+            <span>2. Problem and Solution</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="collapsible-content">
+            <div class="form-group">
+              <label for="problemStatement">Problem Statement</label>
+              <div class="input-group">
+                <textarea
+                  id="problemStatement"
+                  placeholder="Describe the problem"
+                  required
+                ></textarea>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="problemSolution">Solution</label>
+              <div class="input-group">
+                <textarea
+                  id="problemSolution"
+                  placeholder="Describe your solution"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <button type="button" class="collapsible-header">
+            <span>3. Product Details</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="collapsible-content">
+            <div class="form-group">
+              <label for="productType"
+                >What type of product/service are you building?</label
+              >
+              <div class="input-group">
+                <select id="productType" required>
+                  <option value="" disabled selected>
+                    Select product type
+                  </option>
+                  <option value="web-app">Web Application</option>
+                  <option value="mobile-app">Mobile Application</option>
+                  <option value="desktop-app">Desktop Application</option>
+                  <option value="hardware">Hardware Product</option>
+                  <option value="service">Service/Platform</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="targetAudience">Who is your target audience?</label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="targetAudience"
+                  placeholder="e.g. University students, Small businesses, General public"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="productDetails">Detailed Product Description</label>
+              <div class="input-group">
+                <textarea
+                  id="productDetails"
+                  placeholder="Describe your product features, functionality, and unique value proposition"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <button type="button" class="collapsible-header">
+            <span>4. Team Formation</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="collapsible-content">
+            <div class="form-group">
+              <label for="teamSize"
+                >How many team members do you have/need?</label
+              >
+              <div class="input-group">
+                <select id="teamSize" required>
+                  <option value="" disabled selected>Select team size</option>
+                  <option value="solo">Solo (Just me)</option>
+                  <option value="2-3">2-3 members</option>
+                  <option value="4-5">4-5 members</option>
+                  <option value="6+">6+ members</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="teamRoles"
+                >What roles/skills are needed in your team?</label
+              >
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="teamRoles"
+                  placeholder="e.g. Developer, Designer, Marketing, Business Analyst"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="teamFormation">Team Formation Strategy</label>
+              <div class="input-group">
+                <textarea
+                  id="teamFormation"
+                  placeholder="Describe your current team members, their skills, and how you plan to recruit additional members if needed"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <button type="button" class="collapsible-header">
+            <span>5. Funding and Validation</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="collapsible-content">
+            <div class="form-group">
+              <label for="fundingSource"
+                >What is your primary funding source?</label
+              >
+              <div class="input-group">
+                <select id="fundingSource" required>
+                  <option value="" disabled selected>
+                    Select funding source
+                  </option>
+                  <option value="personal">Personal savings</option>
+                  <option value="family">Family/Friends</option>
+                  <option value="grants">Grants/Scholarships</option>
+                  <option value="investors">Investors/Venture Capital</option>
+                  <option value="crowdfunding">Crowdfunding</option>
+                  <option value="bootstrapped">
+                    Bootstrapped (Revenue-based)
+                  </option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="budgetEstimate"
+                >Estimated budget needed (in USD)</label
+              >
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="budgetEstimate"
+                  placeholder="e.g. $5,000, $10,000, $50,000+"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="validationStrategy"
+                >How will you validate your idea?</label
+              >
+              <div class="input-group">
+                <textarea
+                  id="validationStrategy"
+                  placeholder="Describe your market research, user testing, MVP approach, and validation methods"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="collapsible">
+          <button type="button" class="collapsible-header">
+            <span>6. Contact and Display Options</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="collapsible-content">
+            <div class="form-group">
+              <label for="contactEmail">Primary Contact Email</label>
+              <div class="input-group">
+                <input
+                  type="email"
+                  id="contactEmail"
+                  placeholder="your.email@example.com"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone Number (Optional)</label>
+              <div class="input-group">
+                <input
+                  type="tel"
+                  id="contactPhone"
+                  placeholder="+1 (555) 123-4567"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="socialMedia">Social Media/LinkedIn (Optional)</label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="socialMedia"
+                  placeholder="https://linkedin.com/in/yourprofile"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="displayOption">Project Visibility</label>
+              <div class="input-group">
+                <select id="displayOption" required>
+                  <option value="" disabled selected>
+                    Select visibility option
+                  </option>
+                  <option value="public">Public - Visible to everyone</option>
+                  <option value="university">
+                    University Only - Visible to university community
+                  </option>
+                  <option value="private">Private - Only visible to you</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="auth-button" style="margin-top: 1.5rem">
+          Start Project
+        </button>
+      </form>
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          const headers = document.querySelectorAll(".collapsible-header");
+          const contents = document.querySelectorAll(".collapsible-content");
+          function closeAll() {
+            headers.forEach((h) => h.classList.remove("active"));
+            contents.forEach((c) => c.classList.remove("open"));
+          }
+          headers.forEach((header, idx) => {
+            header.addEventListener("click", function () {
+              const content = contents[idx];
+              if (content.classList.contains("open")) {
+                header.classList.remove("active");
+                content.classList.remove("open");
+              } else {
+                closeAll();
+                header.classList.add("active");
+                content.classList.add("open");
+              }
+            });
+          });
+          // Optionally open first section by default
+          if (headers[0] && contents[0]) {
+            headers[0].classList.add("active");
+            contents[0].classList.add("open");
+          }
+        });
+      </script>
+    </div>
+  </body>
+  <script>
+    // Check authentication and load user data
+    window.addEventListener("load", function () {
+      const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+      if (!currentUser) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (currentUser.userType !== "student") {
+        alert("This page is only for students");
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Load user data
+      loadStudentData(currentUser);
+      loadUserProjects(currentUser);
+    });
+
+    function loadStudentData(user) {
+      // Update header
+      document.getElementById(
+        "userName"
+      ).textContent = `Welcome, ${user.firstName}!`;
+      document.getElementById(
+        "studentName"
+      ).textContent = `${user.firstName} ${user.lastName}`;
+      document.getElementById("studentEmail").textContent = user.email;
+
+      // Load profile data if available
+      if (user.profile) {
+        const profile = user.profile;
+
+        // Personal info
+        if (profile.personalInfo) {
+          document.getElementById("studentBio").textContent =
+            profile.personalInfo.bio || "No bio provided";
+          document.getElementById("studentBirthday").textContent =
+            profile.personalInfo.dateOfBirth || "Not provided";
+          document.getElementById("studentAddress").textContent =
+            profile.personalInfo.address || "Not provided";
+          document.getElementById("studentPhone").textContent =
+            profile.personalInfo.phone || "Not provided";
+        }
+
+        // Education info
+        if (profile.education) {
+          document.getElementById("currentProgram").textContent =
+            profile.education.program || "Not specified";
+          document.getElementById("currentUniversity").textContent =
+            profile.education.university || "Not specified";
+          document.getElementById("educationPeriod").textContent = `${
+            profile.education.startYear || "N/A"
+          } - ${profile.education.expectedGraduation || "N/A"}`;
+
+          let educationDetails = `Level: ${
+            profile.education.level || "Not specified"
+          }`;
+          if (profile.education.gpa) {
+            educationDetails += ` | GPA: ${profile.education.gpa}`;
+          }
+          document.getElementById("educationDetails").textContent =
+            educationDetails;
+        }
+      }
+    }
+
+    function loadUserProjects(user) {
+      const projects = JSON.parse(localStorage.getItem("userProjects") || "[]");
+      const userProjects = projects.filter((p) => p.userId === user.id);
+
+      const container = document.getElementById("userProjectsList");
+
+      if (userProjects.length === 0) {
+        container.innerHTML = `
+          <div class="empty-projects">
+            <i class="fa-solid fa-project-diagram"></i>
+            <h4>No projects yet</h4>
+            <p>Start your first project to showcase your work</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = userProjects
+          .map(
+            (project, index) => `
+          <div class="diploma">
+            <div class="images"></div>
+            <div class="diplomess">
+              <h1>${project.title}</h1>
+              <h3>${new Date(project.createdAt).toLocaleDateString()}</h3>
+              <p>${project.description}</p>
+              <h4><b>Category:</b> ${project.category}</h4>
+              <h4><b>Goal:</b> ${project.goal}</h4>
+              ${
+                project.budget
+                  ? `<h4><b>Budget:</b> $${project.budget}</h4>`
+                  : ""
+              }
+              <h4><b>Progress</b></h4>
+              <div class="progress">
+                <div class="progress-bar" style="width: ${
+                  project.progress || 0
+                }%"></div>
+                <h3>${project.progress || 0}%</h3>
+              </div>
+            </div>
+          </div>
+          ${index < userProjects.length - 1 ? "<hr>" : ""}
+        `
+          )
+          .join("");
+      }
+    }
+
+    function goToDashboard() {
+      window.location.href = "dashboard.html";
+    }
+
+    function logout() {
+      sessionStorage.removeItem("currentUser");
+      window.location.href = "login.html";
+    }
+
+    let project = document.getElementById("addProject");
+    let form = document.querySelector(".form");
+    let overlay = document.getElementById("overlay");
+
+    project.addEventListener("click", () => {
+      overlay.style.display = "block";
+      form.style.display = "block";
+    });
+
+    function closeForm() {
+      overlay.style.display = "none";
+      form.style.display = "none";
+    }
+
+    // Close form when clicking overlay
+    overlay.addEventListener("click", closeForm);
+
+    // Prevent form from closing when clicking inside the form
+    form.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    // Handle form submission
+    document
+      .getElementById("projectForm")
+      .addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Collect form data
+        const formData = {
+          title: document.getElementById("projectTitle").value,
+          category: document.getElementById("projectCategory").value,
+          summary: document.getElementById("projectSummary").value,
+          problem: document.getElementById("problemStatement").value,
+          solution: document.getElementById("problemSolution").value,
+          productType: document.getElementById("productType").value,
+          targetAudience: document.getElementById("targetAudience").value,
+          productDetails: document.getElementById("productDetails").value,
+          teamSize: document.getElementById("teamSize").value,
+          teamRoles: document.getElementById("teamRoles").value,
+          teamFormation: document.getElementById("teamFormation").value,
+          fundingSource: document.getElementById("fundingSource").value,
+          budgetEstimate: document.getElementById("budgetEstimate").value,
+          validationStrategy:
+            document.getElementById("validationStrategy").value,
+          contactEmail: document.getElementById("contactEmail").value,
+          contactPhone: document.getElementById("contactPhone").value,
+          socialMedia: document.getElementById("socialMedia").value,
+          displayOption: document.getElementById("displayOption").value,
+        };
+
+        // Save to localStorage
+        const projects = JSON.parse(localStorage.getItem("projects") || "[]");
+        projects.push({
+          ...formData,
+          id: Date.now(),
+          date: new Date().toLocaleDateString(),
+          progress: 0,
+        });
+        localStorage.setItem("projects", JSON.stringify(projects));
+
+        // Close form and show success message
+        closeForm();
+        alert("Project added successfully!");
+
+        // Reset form
+        this.reset();
+      });
+  </script>
+</html>

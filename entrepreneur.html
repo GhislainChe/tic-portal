@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrepreneur Dashboard | University Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="entrepreneur.css" />
+    <script
+      src="https://kit.fontawesome.com/95ebfc49eb.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <h1>Entrepreneur Dashboard</h1>
+          <div class="user-info">
+            <span id="userName">Welcome, Entrepreneur!</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" onclick="showTab('overview')">
+          <i class="fa-solid fa-chart-line"></i> Overview
+        </button>
+        <button class="nav-tab" onclick="showTab('tools')">
+          <i class="fa-solid fa-tools"></i> Tools
+        </button>
+        <button class="nav-tab" onclick="showTab('tips')">
+          <i class="fa-solid fa-lightbulb"></i> Tips & Resources
+        </button>
+        <button class="nav-tab" onclick="showTab('apply')">
+          <i class="fa-solid fa-user-plus"></i> Apply for Mentor/Investor
+        </button>
+      </nav>
+
+      <!-- Overview Tab -->
+      <div id="overview" class="tab-content active">
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3><i class="fa-solid fa-chart-bar"></i> Quick Stats</h3>
+            <div class="stats">
+              <div class="stat">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Projects</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Connections</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Mentors</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-rocket"></i> Recent Activity</h3>
+            <div class="activity-list">
+              <div class="activity-item">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Account created successfully</span>
+                <small>Just now</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-bullhorn"></i> Announcements</h3>
+            <div class="announcements">
+              <div class="announcement">
+                <h4>Welcome to the Platform!</h4>
+                <p>
+                  Complete your profile and start exploring tools and resources
+                  to grow your business.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools Tab -->
+      <div id="tools" class="tab-content">
+        <div class="tools-grid">
+          <div class="tool-card">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <h3>Business Plan Generator</h3>
+            <p>Create a comprehensive business plan with our guided template</p>
+            <button class="tool-btn">Start Building</button>
+          </div>
+
+          <div class="tool-card">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Financial Calculator</h3>
+            <p>
+              Calculate startup costs, revenue projections, and break-even
+              analysis
+            </p>
+            <button class="tool-btn">Calculate</button>
+          </div>
+
+          <div class="tool-card">
+            <i class="fa-solid fa-users"></i>
+            <h3>Market Research Tool</h3>
+            <p>Analyze your target market and competition</p>
+            <button class="tool-btn">Research</button>
+          </div>
+
+          <div class="tool-card">
+            <i class="fa-solid fa-presentation"></i>
+            <h3>Pitch Deck Builder</h3>
+            <p>Create professional pitch presentations for investors</p>
+            <button class="tool-btn">Build Deck</button>
+          </div>
+
+          <div class="tool-card">
+            <i class="fa-solid fa-handshake"></i>
+            <h3>Partnership Finder</h3>
+            <p>Connect with potential business partners and collaborators</p>
+            <button class="tool-btn">Find Partners</button>
+          </div>
+
+          <div class="tool-card">
+            <i class="fa-solid fa-calendar"></i>
+            <h3>Event Calendar</h3>
+            <p>
+              Discover entrepreneurship events, workshops, and networking
+              opportunities
+            </p>
+            <button class="tool-btn">View Events</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips Tab -->
+      <div id="tips" class="tab-content">
+        <div class="tips-container">
+          <div class="tip-category">
+            <h3><i class="fa-solid fa-lightbulb"></i> Startup Tips</h3>
+            <div class="tip-list">
+              <div class="tip-item">
+                <h4>Validate Your Idea Early</h4>
+                <p>
+                  Before investing time and money, validate your business idea
+                  with potential customers through surveys, interviews, and MVP
+                  testing.
+                </p>
+              </div>
+              <div class="tip-item">
+                <h4>Build a Strong Network</h4>
+                <p>
+                  Networking is crucial for entrepreneurs. Attend events, join
+                  communities, and connect with mentors and other entrepreneurs.
+                </p>
+              </div>
+              <div class="tip-item">
+                <h4>Focus on Customer Problems</h4>
+                <p>
+                  Always start with the problem you're solving, not the
+                  solution. Make sure there's a real need for your product or
+                  service.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-category">
+            <h3><i class="fa-solid fa-dollar-sign"></i> Funding Resources</h3>
+            <div class="tip-list">
+              <div class="tip-item">
+                <h4>Government Grants</h4>
+                <p>
+                  Research local and national government grants available for
+                  startups and small businesses.
+                </p>
+              </div>
+              <div class="tip-item">
+                <h4>Angel Investors</h4>
+                <p>
+                  Connect with angel investors who are interested in early-stage
+                  startups in your industry.
+                </p>
+              </div>
+              <div class="tip-item">
+                <h4>Crowdfunding</h4>
+                <p>
+                  Consider crowdfunding platforms to raise initial capital and
+                  validate market demand.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-category">
+            <h3>
+              <i class="fa-solid fa-graduation-cap"></i> Learning Resources
+            </h3>
+            <div class="tip-list">
+              <div class="tip-item">
+                <h4>Online Courses</h4>
+                <p>
+                  Take advantage of free and paid online courses on
+                  entrepreneurship, business management, and industry-specific
+                  skills.
+                </p>
+              </div>
+              <div class="tip-item">
+                <h4>Books & Podcasts</h4>
+                <p>
+                  Read books by successful entrepreneurs and listen to business
+                  podcasts for inspiration and knowledge.
+                </p>
+              </div>
+              <div class="tip-item">
+                <h4>Mentorship</h4>
+                <p>
+                  Seek mentorship from experienced entrepreneurs who can guide
+                  you through challenges and opportunities.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apply Tab -->
+      <div id="apply" class="tab-content">
+        <div class="apply-container">
+          <div class="apply-header">
+            <h2>Apply for Mentor or Investor Role</h2>
+            <p>
+              Share your expertise and help other entrepreneurs succeed by
+              becoming a mentor or investor on our platform.
+            </p>
+          </div>
+
+          <div class="role-selection">
+            <div class="role-card" onclick="selectRole('mentor')">
+              <i class="fa-solid fa-user-tie"></i>
+              <h3>Mentor</h3>
+              <p>
+                Share your knowledge and experience to guide aspiring
+                entrepreneurs
+              </p>
+              <ul>
+                <li>Provide guidance and advice</li>
+                <li>Review business plans</li>
+                <li>Connect with mentees</li>
+                <li>Build your professional network</li>
+              </ul>
+            </div>
+
+            <div class="role-card" onclick="selectRole('investor')">
+              <i class="fa-solid fa-chart-line"></i>
+              <h3>Investor</h3>
+              <p>Invest in promising startups and help them grow</p>
+              <ul>
+                <li>Review investment opportunities</li>
+                <li>Connect with entrepreneurs</li>
+                <li>Access deal flow</li>
+                <li>Build your investment portfolio</li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            id="applicationForm"
+            class="application-form"
+            style="display: none"
+          >
+            <h3>Application Form</h3>
+            <form id="roleApplicationForm">
+              <div class="form-group">
+                <label for="experience">Years of Experience</label>
+                <select id="experience" required>
+                  <option value="" disabled selected>
+                    Select experience level
+                  </option>
+                  <option value="1-3">1-3 years</option>
+                  <option value="4-7">4-7 years</option>
+                  <option value="8-15">8-15 years</option>
+                  <option value="15+">15+ years</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="industry">Industry/Field</label>
+                <input
+                  type="text"
+                  id="industry"
+                  placeholder="e.g. Technology, Healthcare, Finance"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="qualifications">Professional Qualifications</label>
+                <textarea
+                  id="qualifications"
+                  placeholder="List your degrees, certifications, and professional achievements"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="achievements">Key Achievements</label>
+                <textarea
+                  id="achievements"
+                  placeholder="Describe your major accomplishments and successes"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="motivation"
+                  >Why do you want to be a mentor/investor?</label
+                >
+                <textarea
+                  id="motivation"
+                  placeholder="Explain your motivation and what you hope to contribute"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="availability">Availability</label>
+                <select id="availability" required>
+                  <option value="" disabled selected>
+                    Select availability
+                  </option>
+                  <option value="part-time">Part-time (5-10 hours/week)</option>
+                  <option value="moderate">Moderate (10-20 hours/week)</option>
+                  <option value="full-time">Full-time (20+ hours/week)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                Submit Application
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let selectedRole = null;
+
+      // Check if user is logged in
+      window.addEventListener("load", function () {
+        const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+        if (!currentUser) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        if (currentUser.userType !== "entrepreneur") {
+          alert("This page is only for entrepreneurs");
+          window.location.href = "login.html";
+          return;
+        }
+
+        document.getElementById(
+          "userName"
+        ).textContent = `Welcome, ${currentUser.firstName}!`;
+      });
+
+      function logout() {
+        sessionStorage.removeItem("currentUser");
+        window.location.href = "login.html";
+      }
+
+      function showTab(tabName) {
+        // Hide all tab contents
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        // Remove active class from all nav tabs
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add("active");
+
+        // Add active class to clicked nav tab
+        event.target.classList.add("active");
+      }
+
+      function selectRole(role) {
+        selectedRole = role;
+        document.getElementById("applicationForm").style.display = "block";
+        document.querySelector(".role-selection").style.display = "none";
+
+        // Update form title
+        document.querySelector("#applicationForm h3").textContent = `Apply as ${
+          role.charAt(0).toUpperCase() + role.slice(1)
+        }`;
+      }
+
+      document
+        .getElementById("roleApplicationForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const currentUser = JSON.parse(sessionStorage.getItem("currentUser"));
+
+          const applicationData = {
+            userId: currentUser.id,
+            userEmail: currentUser.email,
+            userName: `${currentUser.firstName} ${currentUser.lastName}`,
+            role: selectedRole,
+            experience: document.getElementById("experience").value,
+            industry: document.getElementById("industry").value,
+            qualifications: document.getElementById("qualifications").value,
+            achievements: document.getElementById("achievements").value,
+            motivation: document.getElementById("motivation").value,
+            availability: document.getElementById("availability").value,
+            status: "pending",
+            submittedAt: new Date().toISOString(),
+          };
+
+          // Save application
+          const applications = JSON.parse(
+            localStorage.getItem("roleApplications") || "[]"
+          );
+          applications.push(applicationData);
+          localStorage.setItem(
+            "roleApplications",
+            JSON.stringify(applications)
+          );
+
+          alert(
+            `Your application for ${selectedRole} role has been submitted successfully! You will be notified once it's reviewed.`
+          );
+
+          // Reset form
+          this.reset();
+          document.getElementById("applicationForm").style.display = "none";
+          document.querySelector(".role-selection").style.display = "flex";
+          selectedRole = null;
+        });
+    </script>
+  </body>
+</html>

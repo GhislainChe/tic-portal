@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentor Dashboard | University Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="mentor.css" />
+    <script
+      src="https://kit.fontawesome.com/95ebfc49eb.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <h1>Mentor Dashboard</h1>
+          </div>
+          <div class="user-info">
+            <span id="userName">Welcome, Mentor!</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" onclick="showTab('requests')">
+          <i class="fa-solid fa-inbox"></i> Mentorship Requests
+        </button>
+        <button class="nav-tab" onclick="showTab('mentees')">
+          <i class="fa-solid fa-users"></i> My Mentees
+        </button>
+        <button class="nav-tab" onclick="showTab('calendar')">
+          <i class="fa-solid fa-calendar"></i> Schedule
+        </button>
+        <button class="nav-tab" onclick="showTab('profile')">
+          <i class="fa-solid fa-user"></i> Profile
+        </button>
+      </nav>
+
+      <!-- Mentorship Requests Tab -->
+      <div id="requests" class="tab-content active">
+        <div class="requests-container">
+          <div class="requests-header">
+            <h3><i class="fa-solid fa-inbox"></i> New Mentorship Requests</h3>
+            <div class="filter-tabs">
+              <button class="filter-tab active" onclick="filterRequests('all')">
+                All
+              </button>
+              <button class="filter-tab" onclick="filterRequests('pending')">
+                Pending
+              </button>
+              <button class="filter-tab" onclick="filterRequests('accepted')">
+                Accepted
+              </button>
+              <button class="filter-tab" onclick="filterRequests('rejected')">
+                Rejected
+              </button>
+            </div>
+          </div>
+
+          <div class="requests-grid" id="requestsGrid">
+            <!-- Requests will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- My Mentees Tab -->
+      <div id="mentees" class="tab-content">
+        <div class="mentees-container">
+          <div class="mentees-header">
+            <h3><i class="fa-solid fa-users"></i> Current Mentees</h3>
+            <div class="mentee-stats">
+              <div class="stat">
+                <span class="stat-number" id="totalMentees">0</span>
+                <span class="stat-label">Total Mentees</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number" id="activeProjects">0</span>
+                <span class="stat-label">Active Projects</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mentees-list" id="menteesList">
+            <!-- Mentees will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Tab -->
+      <div id="calendar" class="tab-content">
+        <div class="calendar-container">
+          <div class="calendar-header">
+            <h3><i class="fa-solid fa-calendar"></i> Schedule & Meetings</h3>
+            <button class="add-meeting-btn" onclick="addMeeting()">
+              <i class="fa-solid fa-plus"></i> Schedule Meeting
+            </button>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="calendar-sidebar">
+              <div class="upcoming-meetings">
+                <h4>Upcoming Meetings</h4>
+                <div class="meetings-list" id="upcomingMeetings">
+                  <!-- Upcoming meetings will be loaded here -->
+                </div>
+              </div>
+            </div>
+
+            <div class="calendar-main">
+              <div class="calendar-placeholder">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h4>Calendar View</h4>
+                <p>Interactive calendar coming soon</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div id="profile" class="tab-content">
+        <div class="profile-container">
+          <div class="profile-header">
+            <h3><i class="fa-solid fa-user"></i> Mentor Profile</h3>
+            <button class="edit-profile-btn" onclick="editProfile()">
+              <i class="fa-solid fa-edit"></i> Edit Profile
+            </button>
+          </div>
+
+          <div class="profile-content">
+            <div class="profile-info">
+              <div class="profile-avatar">
+                <img
+                  id="mentorAvatar"
+                  src="https://via.placeholder.com/120x120?text=ME"
+                  alt="Mentor"
+                />
+              </div>
+              <div class="profile-details">
+                <h2 id="mentorName">Loading...</h2>
+                <p id="mentorTitle">Loading...</p>
+                <div class="profile-stats">
+                  <div class="stat">
+                    <span class="stat-number" id="mentorRating">0</span>
+                    <span class="stat-label">Rating</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-number" id="mentorStudents">0</span>
+                    <span class="stat-label">Students Mentored</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-number" id="mentorExperience">0</span>
+                    <span class="stat-label">Years Experience</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-sections">
+              <div class="profile-section">
+                <h4>Expertise Areas</h4>
+                <div class="expertise-tags" id="expertiseTags">
+                  <!-- Expertise tags will be loaded here -->
+                </div>
+              </div>
+
+              <div class="profile-section">
+                <h4>Bio</h4>
+                <p id="mentorBio">Loading bio...</p>
+              </div>
+
+              <div class="profile-section">
+                <h4>Availability</h4>
+                <div class="availability-info" id="availabilityInfo">
+                  <!-- Availability info will be loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Request Detail Modal -->
+    <div class="modal-overlay" id="requestModal">
+      <div class="modal-content large">
+        <div class="modal-header">
+          <h3>Mentorship Request Details</h3>
+          <button class="close-btn" onclick="closeRequestModal()">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="requestDetails">
+          <!-- Request details will be loaded here -->
+        </div>
+        <div class="modal-footer">
+          <button class="reject-btn" onclick="rejectRequest()">Reject</button>
+          <button class="accept-btn" onclick="acceptRequest()">Accept</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule Meeting Modal -->
+    <div class="modal-overlay" id="meetingModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Schedule Meeting</h3>
+          <button class="close-btn" onclick="closeMeetingModal()">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <form id="meetingForm" class="modal-form">
+          <div class="form-group">
+            <label for="meetingTitle">Meeting Title</label>
+            <input
+              type="text"
+              id="meetingTitle"
+              placeholder="Enter meeting title"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="meetingDate">Date</label>
+              <input type="date" id="meetingDate" required />
+            </div>
+            <div class="form-group">
+              <label for="meetingTime">Time</label>
+              <input type="time" id="meetingTime" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="meetingDuration">Duration (minutes)</label>
+            <select id="meetingDuration" required>
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="90">1.5 hours</option>
+              <option value="120">2 hours</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="meetingType">Meeting Type</label>
+            <select id="meetingType" required>
+              <option value="video">Video Call</option>
+              <option value="phone">Phone Call</option>
+              <option value="in-person">In-Person</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="meetingDescription">Description</label>
+            <textarea
+              id="meetingDescription"
+              placeholder="Meeting agenda and notes..."
+              rows="3"
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="closeMeetingModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="submit-btn">Schedule Meeting</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      let currentMentor = null;
+      let currentRequest = null;
+
+      // Initialize mentor dashboard
+      window.addEventListener("load", function () {
+        // Check authentication
+        currentMentor = JSON.parse(sessionStorage.getItem("currentUser"));
+        if (!currentMentor) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        if (currentMentor.userType !== "mentor") {
+          alert("This page is only for mentors");
+          window.location.href = "login.html";
+          return;
+        }
+
+        updateMentorInfo();
+        loadMentorshipRequests();
+        loadMentees();
+        loadUpcomingMeetings();
+        loadMentorProfile();
+      });
+
+      function updateMentorInfo() {
+        document.getElementById(
+          "userName"
+        ).textContent = `Welcome, ${currentMentor.firstName}!`;
+      }
+
+      function loadMentorshipRequests() {
+        // Sample mentorship requests
+        const requests = [
+          {
+            id: 1,
+            studentName: "Alex Johnson",
+            studentEmail: "alex.johnson@university.edu",
+            projectTitle: "AI-Powered Learning Assistant",
+            projectCategory: "Technology",
+            projectDescription:
+              "Building an intelligent tutoring system that adapts to student learning patterns using machine learning algorithms.",
+            requestMessage:
+              "I'm working on an AI project and would love guidance on implementing machine learning models and best practices for user experience design.",
+            requestedAt: "2024-01-15",
+            status: "pending",
+            studentProfile: {
+              university: "University of Technology",
+              program: "Computer Science",
+              level: "Graduate",
+              skills: ["Python", "Machine Learning", "React", "Node.js"],
+            },
+          },
+          {
+            id: 2,
+            studentName: "Sarah Chen",
+            studentEmail: "sarah.chen@university.edu",
+            projectTitle: "Sustainable Campus Initiative",
+            projectCategory: "Sustainability",
+            projectDescription:
+              "Developing a comprehensive waste management system for our university campus to reduce environmental impact.",
+            requestMessage:
+              "Looking for mentorship on sustainable business practices and how to scale environmental initiatives in educational institutions.",
+            requestedAt: "2024-01-14",
+            status: "pending",
+            studentProfile: {
+              university: "Green University",
+              program: "Environmental Science",
+              level: "Undergraduate",
+              skills: [
+                "Project Management",
+                "Sustainability",
+                "Data Analysis",
+                "Leadership",
+              ],
+            },
+          },
+          {
+            id: 3,
+            studentName: "Michael Rodriguez",
+            studentEmail: "michael.rodriguez@university.edu",
+            projectTitle: "Mental Health Support App",
+            projectCategory: "Healthcare",
+            projectDescription:
+              "Creating a mobile application to connect students with mental health resources and peer support networks.",
+            requestMessage:
+              "Need guidance on healthcare app development, user privacy considerations, and building partnerships with mental health organizations.",
+            requestedAt: "2024-01-13",
+            status: "accepted",
+            studentProfile: {
+              university: "Health Sciences University",
+              program: "Psychology",
+              level: "Graduate",
+              skills: [
+                "Mobile Development",
+                "UX Design",
+                "Psychology",
+                "Healthcare",
+              ],
+            },
+          },
+        ];
+
+        const container = document.getElementById("requestsGrid");
+        container.innerHTML = requests
+          .map(
+            (request) => `
+          <div class="request-card ${request.status}" onclick="viewRequest(${
+              request.id
+            })">
+            <div class="request-header">
+              <div class="student-info">
+                <h4>${request.studentName}</h4>
+                <p class="student-email">${request.studentEmail}</p>
+              </div>
+              <div class="request-status">
+                <span class="status-badge ${request.status}">${
+              request.status
+            }</span>
+                <span class="request-date">${new Date(
+                  request.requestedAt
+                ).toLocaleDateString()}</span>
+              </div>
+            </div>
+            <div class="project-info">
+              <h5>${request.projectTitle}</h5>
+              <p class="project-category">${request.projectCategory}</p>
+              <p class="project-description">${request.projectDescription}</p>
+            </div>
+            <div class="request-message">
+              <p><strong>Request:</strong> ${request.requestMessage}</p>
+            </div>
+            <div class="request-actions">
+              <button class="action-btn view" onclick="viewRequest(${
+                request.id
+              })">
+                <i class="fa-solid fa-eye"></i> View Details
+              </button>
+              ${
+                request.status === "pending"
+                  ? `
+                <button class="action-btn accept" onclick="acceptRequest(${request.id})">
+                  <i class="fa-solid fa-check"></i> Accept
+                </button>
+                <button class="action-btn reject" onclick="rejectRequest(${request.id})">
+                  <i class="fa-solid fa-times"></i> Reject
+                </button>
+              `
+                  : ""
+              }
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function loadMentees() {
+        const mentees = [
+          {
+            id: 1,
+            name: "Michael Rodriguez",
+            email: "michael.rodriguez@university.edu",
+            project: "Mental Health Support App",
+            status: "active",
+            lastMeeting: "2024-01-10",
+            nextMeeting: "2024-01-20",
+            progress: 65,
+          },
+        ];
+
+        document.getElementById("totalMentees").textContent = mentees.length;
+        document.getElementById("activeProjects").textContent = mentees.length;
+
+        const container = document.getElementById("menteesList");
+        container.innerHTML = mentees
+          .map(
+            (mentee) => `
+          <div class="mentee-card">
+            <div class="mentee-info">
+              <div class="mentee-avatar">
+                <img src="https://via.placeholder.com/50x50?text=${mentee.name
+                  .split(" ")
+                  .map((n) => n[0])
+                  .join("")}" alt="${mentee.name}" />
+              </div>
+              <div class="mentee-details">
+                <h4>${mentee.name}</h4>
+                <p class="mentee-email">${mentee.email}</p>
+                <p class="mentee-project">Project: ${mentee.project}</p>
+              </div>
+            </div>
+            <div class="mentee-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: ${
+                  mentee.progress
+                }%"></div>
+              </div>
+              <span class="progress-text">${mentee.progress}% Complete</span>
+            </div>
+            <div class="mentee-meetings">
+              <div class="meeting-info">
+                <small>Last: ${new Date(
+                  mentee.lastMeeting
+                ).toLocaleDateString()}</small>
+                <small>Next: ${new Date(
+                  mentee.nextMeeting
+                ).toLocaleDateString()}</small>
+              </div>
+            </div>
+            <div class="mentee-actions">
+              <button class="action-btn" onclick="scheduleMeeting('${
+                mentee.id
+              }')">
+                <i class="fa-solid fa-calendar"></i> Schedule
+              </button>
+              <button class="action-btn" onclick="messageMentee('${
+                mentee.id
+              }')">
+                <i class="fa-solid fa-message"></i> Message
+              </button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function loadUpcomingMeetings() {
+        const meetings = [
+          {
+            id: 1,
+            title: "Project Review - Mental Health App",
+            student: "Michael Rodriguez",
+            date: "2024-01-20",
+            time: "14:00",
+            duration: 60,
+            type: "video",
+          },
+          {
+            id: 2,
+            title: "New Student Onboarding",
+            student: "Alex Johnson",
+            date: "2024-01-22",
+            time: "10:00",
+            duration: 30,
+            type: "phone",
+          },
+        ];
+
+        const container = document.getElementById("upcomingMeetings");
+        container.innerHTML = meetings
+          .map(
+            (meeting) => `
+          <div class="meeting-item">
+            <div class="meeting-time">
+              <span class="meeting-date">${new Date(
+                meeting.date
+              ).toLocaleDateString()}</span>
+              <span class="meeting-hour">${meeting.time}</span>
+            </div>
+            <div class="meeting-details">
+              <h5>${meeting.title}</h5>
+              <p>with ${meeting.student}</p>
+              <div class="meeting-meta">
+                <span class="meeting-type">${meeting.type}</span>
+                <span class="meeting-duration">${meeting.duration} min</span>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function loadMentorProfile() {
+        // Load mentor profile data
+        document.getElementById(
+          "mentorName"
+        ).textContent = `${currentMentor.firstName} ${currentMentor.lastName}`;
+        document.getElementById("mentorTitle").textContent =
+          "Senior Technology Advisor";
+
+        // Load profile stats
+        document.getElementById("mentorRating").textContent = "4.9";
+        document.getElementById("mentorStudents").textContent = "24";
+        document.getElementById("mentorExperience").textContent = "8";
+
+        // Load expertise
+        const expertise = [
+          "AI/ML",
+          "Software Development",
+          "Product Management",
+          "Startup Strategy",
+        ];
+        document.getElementById("expertiseTags").innerHTML = expertise
+          .map((skill) => `<span class="expertise-tag">${skill}</span>`)
+          .join("");
+
+        // Load bio
+        document.getElementById("mentorBio").textContent =
+          "Experienced technology leader with 8+ years in AI and software development. Passionate about mentoring the next generation of tech entrepreneurs and innovators.";
+
+        // Load availability
+        document.getElementById("availabilityInfo").innerHTML = `
+          <div class="availability-item">
+            <strong>Available:</strong> Monday-Friday, 9 AM - 6 PM
+          </div>
+          <div class="availability-item">
+            <strong>Preferred Meeting Types:</strong> Video calls, In-person
+          </div>
+          <div class="availability-item">
+            <strong>Response Time:</strong> Within 24 hours
+          </div>
+        `;
+      }
+
+      // Tab navigation
+      function showTab(tabName) {
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        document.getElementById(tabName).classList.add("active");
+        event.target.classList.add("active");
+      }
+
+      // Request functions
+      function viewRequest(requestId) {
+        // Find request by ID and show details
+        currentRequest = requestId;
+        document.getElementById("requestModal").style.display = "flex";
+
+        // Load request details in modal
+        document.getElementById("requestDetails").innerHTML = `
+          <div class="request-detail">
+            <h4>Request from Alex Johnson</h4>
+            <p><strong>Project:</strong> AI-Powered Learning Assistant</p>
+            <p><strong>Category:</strong> Technology</p>
+            <p><strong>Description:</strong> Building an intelligent tutoring system...</p>
+            <p><strong>Student Skills:</strong> Python, Machine Learning, React, Node.js</p>
+            <p><strong>Request Message:</strong> I'm working on an AI project and would love guidance...</p>
+          </div>
+        `;
+      }
+
+      function acceptRequest(requestId) {
+        alert(
+          `Request ${requestId} accepted! You can now start mentoring this student.`
+        );
+        closeRequestModal();
+      }
+
+      function rejectRequest(requestId) {
+        alert(`Request ${requestId} rejected.`);
+        closeRequestModal();
+      }
+
+      function closeRequestModal() {
+        document.getElementById("requestModal").style.display = "none";
+      }
+
+      // Meeting functions
+      function addMeeting() {
+        document.getElementById("meetingModal").style.display = "flex";
+      }
+
+      function closeMeetingModal() {
+        document.getElementById("meetingModal").style.display = "none";
+        document.getElementById("meetingForm").reset();
+      }
+
+      function scheduleMeeting(menteeId) {
+        addMeeting();
+      }
+
+      function messageMentee(menteeId) {
+        alert(`Opening chat with mentee ${menteeId}`);
+      }
+
+      // Meeting form submission
+      document
+        .getElementById("meetingForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const meetingData = {
+            id: Date.now(),
+            mentorId: currentMentor.id,
+            title: document.getElementById("meetingTitle").value,
+            date: document.getElementById("meetingDate").value,
+            time: document.getElementById("meetingTime").value,
+            duration: document.getElementById("meetingDuration").value,
+            type: document.getElementById("meetingType").value,
+            description: document.getElementById("meetingDescription").value,
+          };
+
+          alert("Meeting scheduled successfully!");
+          closeMeetingModal();
+          loadUpcomingMeetings();
+        });
+
+      function editProfile() {
+        alert("Edit profile functionality coming soon!");
+      }
+
+      function logout() {
+        sessionStorage.removeItem("currentUser");
+        window.location.href = "login.html";
+      }
+
+      // Close modals when clicking outside
+      document
+        .getElementById("requestModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeRequestModal();
+        });
+
+      document
+        .getElementById("meetingModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeMeetingModal();
+        });
+    </script>
+  </body>
+</html>

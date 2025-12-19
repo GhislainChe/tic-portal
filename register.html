@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | University Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="register.css" />
+    <script
+      src="https://kit.fontawesome.com/95ebfc49eb.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Create Account</h1>
+          <p>Get started with your free account</p>
+        </div>
+
+        <form id="registerForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="firstName"
+                  placeholder="First Name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="lastName"
+                  placeholder="Last Name"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-group">
+              <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="userType">I am a</label>
+            <div class="input-group">
+              <select id="userType" required>
+                <option value="" disabled selected>Select your role</option>
+                <option value="student">Student</option>
+                <option value="entrepreneur">Entrepreneur</option>
+                <option value="partner">Partner</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <input
+                type="password"
+                id="password"
+                placeholder="*******"
+                required
+              />
+              <i
+                class="fa-solid fa-eye-slash toggle-password"
+                onclick="togglePassword('password')"
+              ></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-group">
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="*******"
+                required
+              />
+              <i
+                class="fa-solid fa-eye-slash toggle-password"
+                onclick="togglePassword('confirmPassword')"
+              ></i>
+            </div>
+          </div>
+
+          <div class="checkbox-container">
+            <input type="checkbox" id="terms" required />
+            <label for="terms"
+              >I agree to the
+              <a href="#" class="terms-link">Terms & Conditions</a></label
+            >
+          </div>
+
+          <button type="submit" class="auth-button">Create Account</button>
+        </form>
+
+        <div class="auth-divider">
+          <span>or continue with</span>
+        </div>
+
+        <button class="social-button google" onclick="signUpWithGoogle()">
+          <i class="fab fa-google"></i>
+          <span>Sign up with Google</span>
+        </button>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="messageContainer" class="message-container"></div>
+
+    <script>
+      function togglePassword(inputId) {
+        const passwordInput = document.getElementById(inputId);
+        const toggleIcon = passwordInput.nextElementSibling;
+
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          toggleIcon.classList.remove("fa-eye-slash");
+          toggleIcon.classList.add("fa-eye");
+        } else {
+          passwordInput.type = "password";
+          toggleIcon.classList.remove("fa-eye");
+          toggleIcon.classList.add("fa-eye-slash");
+        }
+      }
+
+      function signUpWithGoogle() {
+        // Google sign-up implementation
+        alert("Google sign-up coming soon!");
+      }
+
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const firstName = document.getElementById("firstName").value.trim();
+          const lastName = document.getElementById("lastName").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+          const userType = document.getElementById("userType").value;
+          const termsChecked = document.getElementById("terms").checked;
+
+          // Basic validation
+          if (!firstName || !lastName || !email || !password || !userType) {
+            alert("Please fill in all required fields");
+            return;
+          }
+
+          if (password !== confirmPassword) {
+            alert("Passwords do not match");
+            return;
+          }
+
+          if (!termsChecked) {
+            alert("Please accept the Terms & Conditions");
+            return;
+          }
+
+          // Check if user already exists
+          const users = JSON.parse(localStorage.getItem("users") || "[]");
+          const existingUser = users.find((u) => u.email === email);
+
+          if (existingUser) {
+            alert("An account with this email already exists");
+            return;
+          }
+
+          // Create new user
+          const newUser = {
+            id: Date.now(),
+            firstName,
+            lastName,
+            email,
+            password,
+            userType,
+            createdAt: new Date().toISOString(),
+            status: "active",
+          };
+
+          // Save user
+          users.push(newUser);
+          localStorage.setItem("users", JSON.stringify(users));
+
+          // Store current user session
+          sessionStorage.setItem("currentUser", JSON.stringify(newUser));
+
+          // Redirect based on user type
+          if (userType === "student") {
+            window.location.href = "student_details.html";
+          } else if (userType === "entrepreneur") {
+            window.location.href = "dashboard.html";
+          } else if (userType === "partner") {
+            window.location.href = "partner.html";
+          }
+        });
+    </script>
+  </body>
+</html>

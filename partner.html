@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Partner Dashboard | University Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="partner.css" />
+    <script
+      src="https://kit.fontawesome.com/95ebfc49eb.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <h1>Partner Dashboard</h1>
+          </div>
+          <div class="user-info">
+            <span id="userName">Welcome, Partner!</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation -->
+      <nav class="nav-tabs">
+        <button class="nav-tab active" onclick="showTab('overview')">
+          <i class="fa-solid fa-chart-line"></i> Overview
+        </button>
+        <button class="nav-tab" onclick="showTab('events')">
+          <i class="fa-solid fa-calendar"></i> Events
+        </button>
+        <button class="nav-tab" onclick="showTab('updates')">
+          <i class="fa-solid fa-bullhorn"></i> Updates
+        </button>
+        <button class="nav-tab" onclick="showTab('networking')">
+          <i class="fa-solid fa-users"></i> Networking
+        </button>
+        <button class="nav-tab" onclick="showTab('profile')">
+          <i class="fa-solid fa-user"></i> Profile
+        </button>
+      </nav>
+
+      <!-- Overview Tab -->
+      <div id="overview" class="tab-content active">
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3><i class="fa-solid fa-calendar"></i> Quick Stats</h3>
+            <div class="stats">
+              <div class="stat">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Events Created</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Updates Posted</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Networking Connections</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-rocket"></i> Recent Activity</h3>
+            <div class="activity-list">
+              <div class="activity-item">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Partner account created successfully</span>
+                <small>Just now</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-bullhorn"></i> Announcements</h3>
+            <div class="announcements">
+              <div class="announcement">
+                <h4>Welcome to the Partner Network!</h4>
+                <p>
+                  Start creating networking events and posting updates to help
+                  students connect and grow.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Tab -->
+      <div id="events" class="tab-content">
+        <div class="events-container">
+          <div class="events-header">
+            <h3><i class="fa-solid fa-calendar"></i> Networking Events</h3>
+            <button class="add-event-btn" onclick="addEvent()">
+              <i class="fa-solid fa-plus"></i> Create Event
+            </button>
+          </div>
+
+          <div class="events-grid" id="eventsGrid">
+            <!-- Events will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Updates Tab -->
+      <div id="updates" class="tab-content">
+        <div class="updates-container">
+          <div class="updates-header">
+            <h3><i class="fa-solid fa-bullhorn"></i> Partner Updates</h3>
+            <button class="add-update-btn" onclick="addUpdate()">
+              <i class="fa-solid fa-plus"></i> Post Update
+            </button>
+          </div>
+
+          <div class="updates-list" id="updatesList">
+            <!-- Updates will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Networking Tab -->
+      <div id="networking" class="tab-content">
+        <div class="networking-container">
+          <div class="networking-header">
+            <h3><i class="fa-solid fa-users"></i> Networking Tools</h3>
+          </div>
+
+          <div class="networking-tools">
+            <div class="tool-card">
+              <i class="fa-solid fa-handshake"></i>
+              <h3>Connection Requests</h3>
+              <p>Manage connection requests from students and other partners</p>
+              <button class="tool-btn" onclick="viewConnections()">
+                View Requests
+              </button>
+            </div>
+
+            <div class="tool-card">
+              <i class="fa-solid fa-chart-network"></i>
+              <h3>Network Analytics</h3>
+              <p>Track your networking impact and engagement metrics</p>
+              <button class="tool-btn" onclick="viewAnalytics()">
+                View Analytics
+              </button>
+            </div>
+
+            <div class="tool-card">
+              <i class="fa-solid fa-calendar-check"></i>
+              <h3>Event Management</h3>
+              <p>Manage event registrations and attendee communications</p>
+              <button class="tool-btn" onclick="manageEvents()">
+                Manage Events
+              </button>
+            </div>
+
+            <div class="tool-card">
+              <i class="fa-solid fa-comments"></i>
+              <h3>Community Chat</h3>
+              <p>Engage with the student community through group discussions</p>
+              <button class="tool-btn" onclick="openCommunityChat()">
+                Join Chat
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Tab -->
+      <div id="profile" class="tab-content">
+        <div class="profile-container">
+          <div class="profile-header">
+            <h3><i class="fa-solid fa-user"></i> Partner Profile</h3>
+            <button class="edit-profile-btn" onclick="editProfile()">
+              <i class="fa-solid fa-edit"></i> Edit Profile
+            </button>
+          </div>
+
+          <div class="profile-content">
+            <div class="profile-info">
+              <div class="profile-avatar">
+                <img
+                  id="partnerAvatar"
+                  src="https://via.placeholder.com/120x120?text=PA"
+                  alt="Partner"
+                />
+              </div>
+              <div class="profile-details">
+                <h2 id="partnerName">Loading...</h2>
+                <p id="partnerTitle">Loading...</p>
+                <div class="profile-stats">
+                  <div class="stat">
+                    <span class="stat-number" id="partnerEvents">0</span>
+                    <span class="stat-label">Events Created</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-number" id="partnerConnections">0</span>
+                    <span class="stat-label">Connections</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-sections">
+              <div class="profile-section">
+                <h4>Organization Details</h4>
+                <div class="organization-info" id="organizationInfo">
+                  <!-- Organization info will be loaded here -->
+                </div>
+              </div>
+
+              <div class="profile-section">
+                <h4>Bio</h4>
+                <p id="partnerBio">Loading bio...</p>
+              </div>
+
+              <div class="profile-section">
+                <h4>Areas of Focus</h4>
+                <div class="focus-areas" id="focusAreas">
+                  <!-- Focus areas will be loaded here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Event Modal -->
+    <div class="modal-overlay" id="eventModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Create Networking Event</h3>
+          <button class="close-btn" onclick="closeEventModal()">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <form id="eventForm" class="modal-form">
+          <div class="form-group">
+            <label for="eventTitle">Event Title</label>
+            <input
+              type="text"
+              id="eventTitle"
+              placeholder="Enter event title"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="eventDescription">Description</label>
+            <textarea
+              id="eventDescription"
+              placeholder="Describe the event..."
+              rows="4"
+              required
+            ></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventDate">Date</label>
+              <input type="date" id="eventDate" required />
+            </div>
+            <div class="form-group">
+              <label for="eventTime">Time</label>
+              <input type="time" id="eventTime" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="eventLocation">Location</label>
+            <input
+              type="text"
+              id="eventLocation"
+              placeholder="Event location or online link"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="eventCategory">Category</label>
+            <select id="eventCategory" required>
+              <option value="" disabled selected>Select category</option>
+              <option value="networking">Networking</option>
+              <option value="workshop">Workshop</option>
+              <option value="conference">Conference</option>
+              <option value="seminar">Seminar</option>
+              <option value="social">Social Event</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="eventCapacity">Max Attendees</label>
+            <input
+              type="number"
+              id="eventCapacity"
+              placeholder="50"
+              min="1"
+              max="1000"
+            />
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="closeEventModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="submit-btn">Create Event</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Post Update Modal -->
+    <div class="modal-overlay" id="updateModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Post Update</h3>
+          <button class="close-btn" onclick="closeUpdateModal()">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <form id="updateForm" class="modal-form">
+          <div class="form-group">
+            <label for="updateTitle">Update Title</label>
+            <input
+              type="text"
+              id="updateTitle"
+              placeholder="Enter update title"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="updateContent">Content</label>
+            <textarea
+              id="updateContent"
+              placeholder="Share your update with the community..."
+              rows="6"
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label for="updateCategory">Category</label>
+            <select id="updateCategory" required>
+              <option value="" disabled selected>Select category</option>
+              <option value="opportunity">Opportunity</option>
+              <option value="announcement">Announcement</option>
+              <option value="industry-news">Industry News</option>
+              <option value="tips">Tips & Advice</option>
+              <option value="event">Event Promotion</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="updateTags">Tags (optional)</label>
+            <input
+              type="text"
+              id="updateTags"
+              placeholder="e.g. internship, startup, networking"
+            />
+          </div>
+          <div class="form-actions">
+            <button
+              type="button"
+              class="cancel-btn"
+              onclick="closeUpdateModal()"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="submit-btn">Post Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      let currentPartner = null;
+
+      // Initialize partner dashboard
+      window.addEventListener("load", function () {
+        // Check authentication
+        currentPartner = JSON.parse(sessionStorage.getItem("currentUser"));
+        if (!currentPartner) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        if (currentPartner.userType !== "partner") {
+          alert("This page is only for partners");
+          window.location.href = "login.html";
+          return;
+        }
+
+        updatePartnerInfo();
+        loadEvents();
+        loadUpdates();
+        loadPartnerProfile();
+      });
+
+      function updatePartnerInfo() {
+        document.getElementById(
+          "userName"
+        ).textContent = `Welcome, ${currentPartner.firstName}!`;
+      }
+
+      function loadEvents() {
+        const events = JSON.parse(
+          localStorage.getItem("partnerEvents") || "[]"
+        );
+        const partnerEvents = events.filter(
+          (e) => e.partnerId === currentPartner.id
+        );
+
+        const container = document.getElementById("eventsGrid");
+        if (partnerEvents.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <i class="fa-solid fa-calendar"></i>
+              <h4>No events created yet</h4>
+              <p>Create your first networking event to help students connect</p>
+              <button class="primary-btn" onclick="addEvent()">Create Event</button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = partnerEvents
+            .map(
+              (event) => `
+            <div class="event-card">
+              <div class="event-header">
+                <h4>${event.title}</h4>
+                <span class="event-category">${event.category}</span>
+              </div>
+              <p class="event-description">${event.description}</p>
+              <div class="event-details">
+                <div class="event-detail">
+                  <i class="fa-solid fa-calendar"></i>
+                  <span>${new Date(event.date).toLocaleDateString()}</span>
+                </div>
+                <div class="event-detail">
+                  <i class="fa-solid fa-clock"></i>
+                  <span>${event.time}</span>
+                </div>
+                <div class="event-detail">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>${event.location}</span>
+                </div>
+                <div class="event-detail">
+                  <i class="fa-solid fa-users"></i>
+                  <span>${event.attendees || 0} attendees</span>
+                </div>
+              </div>
+              <div class="event-actions">
+                <button class="action-btn" onclick="editEvent('${event.id}')">
+                  <i class="fa-solid fa-edit"></i> Edit
+                </button>
+                <button class="action-btn" onclick="viewEvent('${event.id}')">
+                  <i class="fa-solid fa-eye"></i> View
+                </button>
+              </div>
+            </div>
+          `
+            )
+            .join("");
+        }
+      }
+
+      function loadUpdates() {
+        const updates = JSON.parse(
+          localStorage.getItem("partnerUpdates") || "[]"
+        );
+        const partnerUpdates = updates.filter(
+          (u) => u.partnerId === currentPartner.id
+        );
+
+        const container = document.getElementById("updatesList");
+        if (partnerUpdates.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <i class="fa-solid fa-bullhorn"></i>
+              <h4>No updates posted yet</h4>
+              <p>Share opportunities and announcements with the student community</p>
+              <button class="primary-btn" onclick="addUpdate()">Post Update</button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = partnerUpdates
+            .map(
+              (update) => `
+            <div class="update-card">
+              <div class="update-header">
+                <h4>${update.title}</h4>
+                <span class="update-category">${update.category}</span>
+                <span class="update-date">${new Date(
+                  update.createdAt
+                ).toLocaleDateString()}</span>
+              </div>
+              <p class="update-content">${update.content}</p>
+              ${
+                update.tags
+                  ? `<div class="update-tags">${update.tags
+                      .split(",")
+                      .map((tag) => `<span class="tag">${tag.trim()}</span>`)
+                      .join("")}</div>`
+                  : ""
+              }
+              <div class="update-stats">
+                <span><i class="fa-solid fa-eye"></i> ${
+                  update.views || 0
+                } views</span>
+                <span><i class="fa-solid fa-heart"></i> ${
+                  update.likes || 0
+                } likes</span>
+              </div>
+              <div class="update-actions">
+                <button class="action-btn" onclick="editUpdate('${update.id}')">
+                  <i class="fa-solid fa-edit"></i> Edit
+                </button>
+                <button class="action-btn" onclick="viewUpdate('${update.id}')">
+                  <i class="fa-solid fa-eye"></i> View
+                </button>
+              </div>
+            </div>
+          `
+            )
+            .join("");
+        }
+      }
+
+      function loadPartnerProfile() {
+        document.getElementById(
+          "partnerName"
+        ).textContent = `${currentPartner.firstName} ${currentPartner.lastName}`;
+        document.getElementById("partnerTitle").textContent =
+          "Partner Organization";
+
+        // Load organization info
+        document.getElementById("organizationInfo").innerHTML = `
+          <div class="org-item">
+            <strong>Organization:</strong> ${
+              currentPartner.organization || "Not specified"
+            }
+          </div>
+          <div class="org-item">
+            <strong>Industry:</strong> ${
+              currentPartner.industry || "Not specified"
+            }
+          </div>
+          <div class="org-item">
+            <strong>Website:</strong> ${
+              currentPartner.website || "Not specified"
+            }
+          </div>
+        `;
+
+        // Load bio
+        document.getElementById("partnerBio").textContent =
+          currentPartner.bio || "No bio provided";
+
+        // Load focus areas
+        const focusAreas = currentPartner.focusAreas || [
+          "Networking",
+          "Career Development",
+          "Industry Connections",
+        ];
+        document.getElementById("focusAreas").innerHTML = focusAreas
+          .map((area) => `<span class="focus-tag">${area}</span>`)
+          .join("");
+
+        // Load stats
+        const events = JSON.parse(
+          localStorage.getItem("partnerEvents") || "[]"
+        );
+        const partnerEvents = events.filter(
+          (e) => e.partnerId === currentPartner.id
+        );
+        document.getElementById("partnerEvents").textContent =
+          partnerEvents.length;
+
+        const connections = JSON.parse(
+          localStorage.getItem("connections") || "[]"
+        );
+        const partnerConnections = connections.filter(
+          (c) => c.partnerId === currentPartner.id
+        );
+        document.getElementById("partnerConnections").textContent =
+          partnerConnections.length;
+      }
+
+      // Tab navigation
+      function showTab(tabName) {
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        document.getElementById(tabName).classList.add("active");
+        event.target.classList.add("active");
+      }
+
+      // Event functions
+      function addEvent() {
+        document.getElementById("eventModal").style.display = "flex";
+      }
+
+      function closeEventModal() {
+        document.getElementById("eventModal").style.display = "none";
+        document.getElementById("eventForm").reset();
+      }
+
+      function editEvent(eventId) {
+        alert(`Editing event ${eventId}`);
+      }
+
+      function viewEvent(eventId) {
+        alert(`Viewing event ${eventId}`);
+      }
+
+      // Update functions
+      function addUpdate() {
+        document.getElementById("updateModal").style.display = "flex";
+      }
+
+      function closeUpdateModal() {
+        document.getElementById("updateModal").style.display = "none";
+        document.getElementById("updateForm").reset();
+      }
+
+      function editUpdate(updateId) {
+        alert(`Editing update ${updateId}`);
+      }
+
+      function viewUpdate(updateId) {
+        alert(`Viewing update ${updateId}`);
+      }
+
+      // Networking functions
+      function viewConnections() {
+        alert("Viewing connection requests");
+      }
+
+      function viewAnalytics() {
+        alert("Viewing network analytics");
+      }
+
+      function manageEvents() {
+        alert("Managing events");
+      }
+
+      function openCommunityChat() {
+        alert("Opening community chat");
+      }
+
+      function editProfile() {
+        alert("Edit profile functionality coming soon!");
+      }
+
+      // Form submissions
+      document
+        .getElementById("eventForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const eventData = {
+            id: Date.now(),
+            partnerId: currentPartner.id,
+            title: document.getElementById("eventTitle").value,
+            description: document.getElementById("eventDescription").value,
+            date: document.getElementById("eventDate").value,
+            time: document.getElementById("eventTime").value,
+            location: document.getElementById("eventLocation").value,
+            category: document.getElementById("eventCategory").value,
+            capacity: document.getElementById("eventCapacity").value,
+            attendees: 0,
+            createdAt: new Date().toISOString(),
+          };
+
+          const events = JSON.parse(
+            localStorage.getItem("partnerEvents") || "[]"
+          );
+          events.push(eventData);
+          localStorage.setItem("partnerEvents", JSON.stringify(events));
+
+          alert("Event created successfully!");
+          closeEventModal();
+          loadEvents();
+        });
+
+      document
+        .getElementById("updateForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const updateData = {
+            id: Date.now(),
+            partnerId: currentPartner.id,
+            title: document.getElementById("updateTitle").value,
+            content: document.getElementById("updateContent").value,
+            category: document.getElementById("updateCategory").value,
+            tags: document.getElementById("updateTags").value,
+            views: 0,
+            likes: 0,
+            createdAt: new Date().toISOString(),
+          };
+
+          const updates = JSON.parse(
+            localStorage.getItem("partnerUpdates") || "[]"
+          );
+          updates.push(updateData);
+          localStorage.setItem("partnerUpdates", JSON.stringify(updates));
+
+          alert("Update posted successfully!");
+          closeUpdateModal();
+          loadUpdates();
+        });
+
+      function logout() {
+        sessionStorage.removeItem("currentUser");
+        window.location.href = "login.html";
+      }
+
+      // Close modals when clicking outside
+      document
+        .getElementById("eventModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeEventModal();
+        });
+
+      document
+        .getElementById("updateModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeUpdateModal();
+        });
+    </script>
+  </body>
+</html>
